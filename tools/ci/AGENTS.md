@@ -169,6 +169,17 @@ NixOS module (`modules/ci/nixos.nix`) provisions the cache directory via
 a systemd tmpfiles rule — `2775 root ci-agents` (setgid, group-owned) —
 so no manual setup is required on agent machines:
 
+### System drvs and `dev.path` coupling
+
+`dev.path` (`fs.toSource { gitTracked ./. }`) must never appear in a *string*
+consumed by a system derivation (`nix.nixPath`, `environment.variables.NIX_PATH`,
+etc.). String context would couple every system's drv hash to the whole repo —
+any tracked-file change (even a README typo) would rebuild all systems, which
+CI's drvmap diff reports as changed targets every build. The `<nixpkgs>` shim
+now goes through `dev.nixpkgsShim` (a narrow fileset source of
+`third_party/{nixpkgs,nix,overrides}`), so systems only rebuild when the pins,
+overlays, or shim files change.
+
 ### Pending targets must be resolved against outputs, not the .drv path
 
 When `nix-store --realise` fails, `realise.rs` must decide whether each

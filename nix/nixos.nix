@@ -27,7 +27,7 @@ let
     # monorepo's pinned, overlaid nixpkgs — the same set the system is built
     # from. Setting nixPath here replaces the channel-derived defaults.
     nix.nixPath = [
-      "nixpkgs=${dev.path + "/third_party/nixpkgs/global.nix"}"
+      "nixpkgs=${dev.nixpkgsShim + "/nixpkgs/global.nix"}"
     ];
 
     # no channels: the pinned nixpkgs above is the only package set this
@@ -71,10 +71,7 @@ in
       # the derived-system check below fails. Pure evaluation only — the
       # derivations still build on/for the target platform.
       targetPkgs =
-        if system == pkgs.system then
-          pkgs
-        else
-          import (dev.path + "/third_party/nixpkgs") { localSystem = system; };
+        if system == pkgs.system then pkgs else import ../third_party/nixpkgs { localSystem = system; };
 
       nixosEval = dev.third_party.nixos {
         configuration =

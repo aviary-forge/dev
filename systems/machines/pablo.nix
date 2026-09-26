@@ -44,7 +44,7 @@ dev.nix.darwin.eval {
         # NB: clyde's wrapper reuses $NIX_PATH as a local for the nix store root
         # and exports it, so anything run through ~/.nix-profile/bin/nix ignores
         # this. Use /nix/var/nix/profiles/default/bin/nix for personal work.
-        environment.variables.NIX_PATH = "nixpkgs=${dev.path + "/third_party/nixpkgs/global.nix"}";
+        environment.variables.NIX_PATH = "nixpkgs=${dev.nixpkgsShim + "/nixpkgs/global.nix"}";
 
         # modules/common/standard.nix normally lands these in /etc/nix/nix.conf,
         # which nothing writes now. clyde only ever writes ~/.config/nix/netrc,

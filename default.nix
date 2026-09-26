@@ -64,6 +64,27 @@ readTree.fix (
         fileset = fs.gitTracked ./.;
       };
 
+    # Narrow source for the <nixpkgs> shim (nix.nixPath / NIX_PATH).
+    # Referencing dev.path in a system string would couple every system's
+    # drv hash to the whole repo (any tracked-file change rebuilds all
+    # systems). Everything the shim's imports touch lives under
+    # third_party/{nixpkgs,nix,overrides}; nothing else is reachable from
+    # it, so systems only rebuild when the pins, overlays, or the shim
+    # files themselves change.
+    nixpkgsShim =
+      let
+        fs = self.third_party.nixpkgs.lib.fileset;
+      in
+      fs.toSource {
+        root = ./third_party;
+        fileset = fs.unions [
+          ./third_party/nixpkgs/global.nix
+          ./third_party/nixpkgs/default.nix
+          ./third_party/nix
+          ./third_party/overrides
+        ];
+      };
+
     ci =
       let
         mkSystemDiscovery =

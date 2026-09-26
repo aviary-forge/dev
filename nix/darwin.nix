@@ -35,7 +35,7 @@ rec {
     # monorepo's pinned, overlaid nixpkgs — the same set the system is built
     # from. Setting nixPath here replaces the channel-derived defaults.
     nix.nixPath = [
-      "nixpkgs=${dev.path + "/third_party/nixpkgs/global.nix"}"
+      "nixpkgs=${dev.nixpkgsShim + "/nixpkgs/global.nix"}"
     ];
 
     # no channels: the pinned nixpkgs above is the only package set this
