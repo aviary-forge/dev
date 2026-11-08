@@ -17,10 +17,10 @@
         "homepage": "https://crane.dev",
         "owner": "ipetkov",
         "repo": "crane",
-        "rev": "e675a36b7377bebe41d548388a2501cbb16d380d",
-        "sha256": "1gx1s9fxg8l3w9jnfq5hj3rn51bhxpyxyqdcr2mn4k7ikfzabpfv",
+        "rev": "79fd63528501446749c09f08cad486a58c7d173e",
+        "sha256": "0s06cd3mhkcl15bin3fkdq9f9kbd61bdigdd9973q4khz6fiw4ad",
         "type": "tarball",
-        "url": "https://github.com/ipetkov/crane/archive/e675a36b7377bebe41d548388a2501cbb16d380d.tar.gz",
+        "url": "https://github.com/ipetkov/crane/archive/79fd63528501446749c09f08cad486a58c7d173e.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "crate2nix": {
@@ -53,10 +53,10 @@
         "homepage": "",
         "owner": "nix-community",
         "repo": "fenix",
-        "rev": "44ec3e059cf1631403a0faca34106be5fdb17631",
-        "sha256": "0d7gl5l2m79wq8zahfvwdbjbwc0gp6vr36xfywsramwxnb02kcxq",
+        "rev": "f7d416b5073152c7f2e4de1a28d1a4330dd30a26",
+        "sha256": "0n9r55bdscwxinm2scv19s5yc10azxpf2r2l071yl8dwpapm4qf5",
         "type": "tarball",
-        "url": "https://github.com/nix-community/fenix/archive/44ec3e059cf1631403a0faca34106be5fdb17631.tar.gz",
+        "url": "https://github.com/nix-community/fenix/archive/f7d416b5073152c7f2e4de1a28d1a4330dd30a26.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "fonts": {
@@ -65,10 +65,10 @@
         "homepage": null,
         "owner": "denbeigh2000",
         "repo": "fonts",
-        "rev": "eaeeb570e20d1485af23321cfa3b94c5b2632a47",
-        "sha256": "0l4g6igcl387qkmka3xgjhs9n8d0493vjsdhqpwg5dinj5b52i1y",
+        "rev": "a54b97a398b48656eb2f323709592be9a5fb87a9",
+        "sha256": "0mkxfqnafm9cv4xz564n3z31n4cswygapv0i8khq6lybyd2d6iyk",
         "type": "tarball",
-        "url": "https://github.com/denbeigh2000/fonts/archive/eaeeb570e20d1485af23321cfa3b94c5b2632a47.tar.gz",
+        "url": "https://github.com/denbeigh2000/fonts/archive/a54b97a398b48656eb2f323709592be9a5fb87a9.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "home-manager": {
@@ -89,10 +89,10 @@
         "homepage": "",
         "owner": "nix-community",
         "repo": "nixgl",
-        "rev": "b6105297e6f0cd041670c3e8628394d4ee247ed5",
-        "sha256": "1zv3bshk0l4hfh1s7s3jzwjxl0nqqcvc4a3kydd3d4lgh7651d3x",
+        "rev": "4306ae1d15adf3d386f1462b330d4f2648404711",
+        "sha256": "0fnfm6806bn0rladf2g4hckmmprgi83wsbn8zvvbn33b26cbfvkk",
         "type": "tarball",
-        "url": "https://github.com/nix-community/nixgl/archive/b6105297e6f0cd041670c3e8628394d4ee247ed5.tar.gz",
+        "url": "https://github.com/nix-community/nixgl/archive/4306ae1d15adf3d386f1462b330d4f2648404711.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "nixpkgs": {
@@ -101,10 +101,10 @@
         "homepage": "",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "1f607aa79b6356ed45d3cd3c8079c196e79efa2c",
-        "sha256": "1s7mrwxqalq59bqklyi3015kr2sy1kvf8a8s6d9ahchv7d3fn39j",
+        "rev": "c56a87d8e41ce69bd2af57eb35dcc117a9dfca33",
+        "sha256": "06g8y8y9bysnpxrl6bfqmn63l8w2lx2yhj0618r34j5jfqy5vjpx",
         "type": "tarball",
-        "url": "https://github.com/nixos/nixpkgs/archive/1f607aa79b6356ed45d3cd3c8079c196e79efa2c.tar.gz",
+        "url": "https://github.com/nixos/nixpkgs/archive/c56a87d8e41ce69bd2af57eb35dcc117a9dfca33.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz",
         "version": "e9183409c2be80e2cd9d633582fdab543bb8d084"
     },
@@ -114,10 +114,10 @@
         "homepage": "",
         "owner": "nix-community",
         "repo": "nixpkgs-terraform-providers-bin",
-        "rev": "6f5dbe9186d4a26da7c8a554b45260aa95e24add",
-        "sha256": "0i7s50xaz7w18ikqg0qvdmwllpcb2dwyi0bsfz7sk6bd40xs3y7k",
+        "rev": "29d4a5980fc94bcc0f07abad0bdd190c48438e41",
+        "sha256": "03zalsll30z2rdgk36wv66d0n3f2ifqkf9zz4i2cgfxsib3pbfky",
         "type": "tarball",
-        "url": "https://github.com/nix-community/nixpkgs-terraform-providers-bin/archive/6f5dbe9186d4a26da7c8a554b45260aa95e24add.tar.gz",
+        "url": "https://github.com/nix-community/nixpkgs-terraform-providers-bin/archive/29d4a5980fc94bcc0f07abad0bdd190c48438e41.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz",
         "version": "3d9d667c5f669d4b93a86a42650aa78d06df16d5"
     },
@@ -127,10 +127,10 @@
         "homepage": "",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "3ec636362e1816bc2f0888fa0fa2c69f1bc9e504",
-        "sha256": "177diqkiwphjyqpk2n6nisayx840x28ksvq99kkyi2xsn37fp4md",
+        "rev": "f4a03c008967841f2a0b3cb7c436fc6fc31671f6",
+        "sha256": "0x9zk8y0n31hll1alqppw83lz6n0azf4ssja214lw962zgc6f9nf",
         "type": "tarball",
-        "url": "https://github.com/nixos/nixpkgs/archive/3ec636362e1816bc2f0888fa0fa2c69f1bc9e504.tar.gz",
+        "url": "https://github.com/nixos/nixpkgs/archive/f4a03c008967841f2a0b3cb7c436fc6fc31671f6.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "nixvim": {
@@ -175,10 +175,10 @@
         "homepage": "https://github.com/pyproject-nix/build-system-pkgs",
         "owner": "pyproject-nix",
         "repo": "build-system-pkgs",
-        "rev": "a17819c85163988e063806ffc4f6d2716bc8ead8",
-        "sha256": "01m2mnik11sv2rikpxqla952zwfd8p673y9yi28n8c5fwyza8qwq",
+        "rev": "bdbc5f8dd2ad6136bb2ccecb14f6ec343965b194",
+        "sha256": "1n4rq6pszzhs6jc9lcgrc2i4sqzr76i110nz6qln047d1r78a4nc",
         "type": "tarball",
-        "url": "https://github.com/pyproject-nix/build-system-pkgs/archive/a17819c85163988e063806ffc4f6d2716bc8ead8.tar.gz",
+        "url": "https://github.com/pyproject-nix/build-system-pkgs/archive/bdbc5f8dd2ad6136bb2ccecb14f6ec343965b194.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "pyproject-nix": {
@@ -187,10 +187,10 @@
         "homepage": "https://pyproject-nix.github.io/pyproject.nix/",
         "owner": "pyproject-nix",
         "repo": "pyproject.nix",
-        "rev": "ddc400a6883b042646d0940e65971bb7f7e96107",
-        "sha256": "09s28k0y5wbjwqmqp42bywivnz30c5ppp803zsz13vj03fz81h5x",
+        "rev": "d43f0e74444c1f266c640fc49ce6ce6fb69d33c3",
+        "sha256": "1d5qx0skdpwzrpg8hjfc11spwjjw9j8gd36mhw0gsbysgdp1lhrm",
         "type": "tarball",
-        "url": "https://github.com/pyproject-nix/pyproject.nix/archive/ddc400a6883b042646d0940e65971bb7f7e96107.tar.gz",
+        "url": "https://github.com/pyproject-nix/pyproject.nix/archive/d43f0e74444c1f266c640fc49ce6ce6fb69d33c3.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "uv2nix": {
@@ -199,10 +199,10 @@
         "homepage": "https://pyproject-nix.github.io/uv2nix/",
         "owner": "pyproject-nix",
         "repo": "uv2nix",
-        "rev": "0fdaa03ea3c3c16dbb1fe4d69108f07227a4b42d",
-        "sha256": "10xn5b4cwhwm3kjavwy94c4swqmw72wa6j4d70bldlz26g03nsji",
+        "rev": "c361746c7d630d98b972378290547c8d35542a7a",
+        "sha256": "08xh8gsz4r6pxri2px657399r9w6wiq92mal8r3qkb999h43a8fw",
         "type": "tarball",
-        "url": "https://github.com/pyproject-nix/uv2nix/archive/0fdaa03ea3c3c16dbb1fe4d69108f07227a4b42d.tar.gz",
+        "url": "https://github.com/pyproject-nix/uv2nix/archive/c361746c7d630d98b972378290547c8d35542a7a.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     }
 }
