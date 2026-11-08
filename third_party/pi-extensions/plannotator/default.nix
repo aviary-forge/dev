@@ -20,8 +20,8 @@ dev.nix.mkPiPackage {
   npmName = "@plannotator/pi-extension";
   version = versions."@plannotator/pi-extension";
   # sha256 of the npm tarball (`nix hash file --type sha256 --base64`)
-  srcHash = "sha256-q2LosZgOj2M54TAHigkXez8mIm95ewZi7C/IvHtQfbU=";
-  npmDepsHash = "sha256-8NLZiYE9GvopMP/qz6ZK8UozPpAN0qVayuIde05MsPI=";
+  srcHash = "sha256-cjeulwWUzUVcyK/dmIElkbkoCLbzc6aY/DWhUOjEpAI=";
+  npmDepsHash = "sha256-b7aVvdUekFefHoXKQ4PChP+ZIPlu5aj/Boema7vtjIY=";
 
   # The npm tarball ships no root package-lock.json. The vendored lockfile
   # was generated with `npm install --package-lock-only --lockfile-version 3

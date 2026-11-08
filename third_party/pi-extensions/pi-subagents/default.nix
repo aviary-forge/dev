@@ -25,8 +25,8 @@ dev.nix.mkPiPackage {
   pname = "pi-subagents";
   version = versions.pi-subagents;
   # sha256 of the npm tarball (`nix hash file --type sha256 --base64`)
-  srcHash = "sha256-aZrVciZ+/QU4tiI6DGueTFR8et/9Q7c4X+v8slJ+6DY=";
-  npmDepsHash = "sha256-6tFqGoccoHtxHIpLntRVYOKGYfpcbIOv8QNZLwBac3c=";
+  srcHash = "sha256-ehc4rcU7CwlyT2r/mFm5mSz60lH5b5/1jiQPmfvsjnE=";
+  npmDepsHash = "sha256-tkaFD2EbBdCvWzYMMbEsAI060eGG+pL1zCpahmX2sYo=";
 
   # The npm tarball ships no package-lock.json. The vendored lockfile was
   # generated with `npm install --package-lock-only --lockfile-version 3

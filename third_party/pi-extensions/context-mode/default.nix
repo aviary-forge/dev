@@ -29,9 +29,9 @@ in
 dev.nix.mkPiPackage {
   pname = "context-mode";
   version = versions.context-mode;
-  # sha256 of the npm tarball (`nix hash file --type sha256 --base64`)
-  srcHash = "sha256-Mj9jYahHXqI8Hm/hWotNniDopShJkdpVeiSBtUz7G+c=";
-  npmDepsHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+  # sha512 of the npm tarball, from registry.npmjs.org dist.integrity
+  srcHash = "sha256-CcQeTPd7IVZsdrjqL9vX89gjBV/uLwLCFm/Vu1ddryw=";
+  npmDepsHash = "sha256-xw3S4BORNY5GHc2U89V46YBJT4eUDzLmK9uRnhuFg8A=";
 
   # The npm tarball ships no package-lock.json. The vendored lockfile was
   # generated with `npm install --package-lock-only --lockfile-version 3
