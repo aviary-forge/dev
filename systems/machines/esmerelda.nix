@@ -12,6 +12,9 @@ dev.nix.nixos.eval {
       lib,
       ...
     }:
+    let
+      gpuUnlock = dev.third_party.gpu_unlock;
+    in
     {
       imports = [
         ../../users/denbeigh/profiles/nixos.nix
@@ -78,6 +81,10 @@ dev.nix.nixos.eval {
         # Enable OpenGL + NVIDIA
         hardware = {
           graphics.enable = true;
+          # gpu-unlock firmware: modules-closure copies the module's
+          # MODULE_FIRMWARE files from here into the initrd, where the
+          # module request_firmware()s them at load time.
+          firmware = [ gpuUnlock.firmware ];
           nvidia = {
             modesetting.enable = true;
             powerManagement.enable = false;
@@ -102,9 +109,14 @@ dev.nix.nixos.eval {
             "usbhid"
             "sd_mod"
           ];
-          initrd.kernelModules = [ ];
+          # gpu-unlock: load in the initrd, before nvidia binds the card
+          # in stage 2 (nvidia is not in the initrd here, so ordering is
+          # automatic). It is inert without gpu_unlock.targets=, which
+          # is also the rollback switch.
+          initrd.kernelModules = [ "gpu_unlock" ];
           kernelModules = [ "kvm-intel" ];
-          extraModulePackages = [ ];
+          extraModulePackages = [ (gpuUnlock.mkModule config.boot.kernelPackages) ];
+          kernelParams = [ "gpu_unlock.targets=all" ];
         };
 
         users = {
