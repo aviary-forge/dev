@@ -100,12 +100,25 @@ let
     inherit (nixpkgsUnstable)
       llama-cpp
       opentofu
-      pi-coding-agent
       radarr
       sonarr
       prowlarr
       jackett
       ;
+
+    # see: https://github.com/NixOS/nixpkgs/issues/583791
+    pi-coding-agent =
+      let
+        inherit (nixpkgsUnstable) pi-coding-agent lib;
+      in
+      pi-coding-agent.overrideAttrs (prev: {
+        postInstall =
+          prev.postInstall
+          + lib.optionalString (!lib.hasInfix "pi-schema" prev.postInstall) ''
+            cp -r packages/schema \
+              "$out/lib/node_modules/pi-monorepo/node_modules/@earendil-works/pi-schema"
+          '';
+      });
 
     # curl-impersonate is upgraded for real (1.5.6 -> 2.1.1), and is the one
     # that can't just be inherited: inherited outputs link unstable's glibc
