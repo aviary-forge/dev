@@ -78,5 +78,7 @@ in
       "test-arg-parser"
       "test-thread-safety"
       "test-llama-context-model"
+      "test-conversion-fp8"
+      "test-kv-cache-scales"
     ];
   })
