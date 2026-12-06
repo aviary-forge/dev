@@ -17,7 +17,11 @@ let
         in
         "The following public keys are invalid:\n${keyMsg}";
 
-      invalidPublicKeys = builtins.filter (key: (!pkgs.lib.hasPrefix "ssh-" key)) value.publicKeys;
+      # Valid recipients are ssh-* keys (ssh-ed25519 et al) and age-native
+      # recipients (age1…), including the post-quantum age1pq1… keys.
+      isPublicKey = key: pkgs.lib.hasPrefix "ssh-" key || pkgs.lib.hasPrefix "age1" key;
+
+      invalidPublicKeys = builtins.filter (key: !isPublicKey key) value.publicKeys;
 
       path_ =
         if (builtins.length invalidPublicKeys > 0) then
