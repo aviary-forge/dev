@@ -8,8 +8,6 @@
 {
   url = "https://nix-cache.denbeigh.cloud";
   publicKeys = [
-    "nix-cache.denbeigh.cloud-1:UeYPpNKlT8gTl7jRqOb+hawFbI5B20pPfSUbpWvSe9U="
-
     "nix-cache.denbeigh.cloud-2:5tokBL59G3JRFDWikFIR+GuH45y9dkg6Ydts6vzh3QY="
   ];
 }
