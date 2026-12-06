@@ -99,7 +99,10 @@ dev.nix.nixos.eval {
         system.stateVersion = "25.11"; # Did you read the comment?
 
         boot = {
-          loader.systemd-boot.enable = true;
+          loader.systemd-boot = {
+            enable = true;
+            configurationLimit = 3;
+          };
           loader.efi.canTouchEfiVariables = true;
           initrd.availableKernelModules = [
             "xhci_pci"
