@@ -96,7 +96,10 @@ dev.nix.nixos.eval {
 
         # ── Secrets ───────────────────────────────────────────────────
         age = {
-          identityPaths = [ "/var/agenix/keys/id_ed25519" ];
+          identityPaths = [
+            "/var/agenix/keys/age-decryption-key"
+            "/var/agenix/keys/id_ed25519"
+          ];
           secrets =
             let
               inherit (builtins) listToAttrs map;
