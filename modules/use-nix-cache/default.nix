@@ -33,12 +33,15 @@ in
       '';
     };
 
-    publicKey = mkOption {
-      type = types.nullOr types.str;
-      default = null;
+    # List to support serving-key rotations: the old and new keys are
+    # trusted simultaneously until every client has the new key, after
+    # which the old key is dropped.
+    publicKeys = mkOption {
+      type = types.listOf types.str;
+      default = [ ];
       description = ''
-        Public key of the nix cache for trusting purposes. Required when
-        enable is set; supplied by the persona layer.
+        Public keys of the nix cache for trusting purposes. Required to
+        be non-empty when enable is set; supplied by the persona layer.
       '';
     };
   };
@@ -46,10 +49,10 @@ in
   config = mkIf cfg.enable {
     assertions = [
       {
-        assertion = cfg.url != null && cfg.publicKey != null;
+        assertion = cfg.url != null && cfg.publicKeys != [ ];
         message = ''
-          dev.nix-cache: url and publicKey must be set when the
-          client-side cache is enabled.
+          dev.nix-cache: url and at least one publicKey must be set when
+          the client-side cache is enabled.
         '';
       }
     ];
@@ -62,7 +65,7 @@ in
       # (cache.nixos.org is added to substituters and trusted-substituters by default)
       extra-substituters = [ cfg.url ];
       extra-trusted-substituters = [ cfg.url ];
-      extra-trusted-public-keys = [ cfg.publicKey ];
+      extra-trusted-public-keys = cfg.publicKeys;
     };
   };
 }

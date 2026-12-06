@@ -30,7 +30,7 @@ mkConfig {
 
           dev.nix-cache = {
             enable = true;
-            inherit (pins) url publicKey;
+            inherit (pins) url publicKeys;
           };
 
           # HM generates this machine's nix.conf, which requires a nix
