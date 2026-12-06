@@ -2,9 +2,9 @@
   llama-cpp,
   fetchFromGitHub,
   fetchNpmDeps,
-  version ? "11886",
-  hash ? "sha256-t36+LlDygnMEsIcwMnlRnBbhmiQgwVE1jAbZN24cioA=",
-  npmDepsHash ? "sha256-XLtEZsSFdk+2SyfXzBp8HQ2e27PQPpDCn1YjePU1/9w=",
+  version ? "12977",
+  hash ? "sha256-TbaztJwADE4M3BsdAQ/tz44UuzHWDRU6uWZWInzjgLw=",
+  npmDepsHash ? "sha256-ogXf1Ay3TnCLbkMcXVHdZhxL3PzJdlMT+RyXpcy/Qrw=",
 
   blasSupport ? true,
   cudaSupport ? true,
@@ -46,7 +46,7 @@ in
       inherit npmDepsHash;
       hash = npmDepsHash;
       preBuild = ''
-        pushd tools/ui
+        pushd ui/apps/chat
       '';
     };
     # Enable native CPU optimizations (AVX, AVX2, etc.)
