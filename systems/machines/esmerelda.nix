@@ -50,7 +50,7 @@ dev.nix.nixos.eval {
           nvtopPackages.nvidia
           python3
         ];
-        home-manager.users.denbeigh.programs.pi-coding-agent.enable = true;
+        home-manager.users.denbeigh.dev.denbeigh.pi.enable = true;
 
         # Experimenting with llama-cpp before committing
         networking.firewall.allowedTCPPorts = [

@@ -12,7 +12,7 @@
 #
 # NOTE: pi-coding-agent-host is not an extension — it is a wrapped host agent
 # (adds the async-runner peer packages the nixpkgs build lacks); use it as
-# programs.pi-coding-agent.package, never in myPackages.
+# dev.denbeigh.pi.package, never in myPackages.
 _:
 
 # statix: `_` avoids an empty-pattern warning; readTree passes args we do not use here

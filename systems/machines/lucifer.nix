@@ -33,7 +33,7 @@ dev.nix.darwin.eval {
           wireguard-go
         ];
 
-        home-manager.users.denbeigh.programs.pi-coding-agent.enable = true;
+        home-manager.users.denbeigh.dev.denbeigh.pi.enable = true;
 
         ids.gids.nixbld = 30000;
       };

@@ -18,7 +18,7 @@
 # honor it.
 #
 # NOTE: this is the host agent itself, not a pi extension package — do not
-# put it in programs.pi-coding-agent.myPackages; use `package` instead.
+# put it in dev.denbeigh.pi.myPackages; use `package` instead.
 {
   dev,
   pkgs,

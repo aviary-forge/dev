@@ -36,15 +36,15 @@
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "darwin": {
-        "branch": "nix-darwin-26.05",
+        "branch": "nix-darwin-26.11",
         "description": "Manage your macOS using Nix",
         "homepage": "https://nix-darwin.org",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "d31953cf55f9027a56e9be938daf5db8c5655663",
-        "sha256": "1i820xac1f2qjzc7jlwj04k4pn508p3b1qa5mjidx1wd8mjchy77",
+        "rev": "4748a9b01d0df23ea74e42fe300c51a1900a5c20",
+        "sha256": "0q2fj8lwh42dwj1imbk8gsf17abhb3a4aj2ldnfvxbswkvks6kia",
         "type": "tarball",
-        "url": "https://github.com/nix-darwin/nix-darwin/archive/d31953cf55f9027a56e9be938daf5db8c5655663.tar.gz",
+        "url": "https://github.com/nix-darwin/nix-darwin/archive/4748a9b01d0df23ea74e42fe300c51a1900a5c20.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "fenix": {
@@ -72,15 +72,15 @@
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "home-manager": {
-        "branch": "release-26.05",
+        "branch": "release-26.11",
         "description": "Manage a user environment using Nix  [maintainer=@khaneliman, @rycee] ",
         "homepage": "https://nix-community.github.io/home-manager/",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "8427ce843886296bcba163ed3c6ed4368a676362",
-        "sha256": "1hy779fmnzmih2n7splgg0458mf53vsir6zbilhl2lsj992qix67",
+        "rev": "51bc9304396d3db61783985de641b2b02ab02ff0",
+        "sha256": "0y76h170qiic70s5kcnxnpin5318simzrzlfdfh918pnghdqisrq",
         "type": "tarball",
-        "url": "https://github.com/nix-community/home-manager/archive/8427ce843886296bcba163ed3c6ed4368a676362.tar.gz",
+        "url": "https://github.com/nix-community/home-manager/archive/51bc9304396d3db61783985de641b2b02ab02ff0.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "nixgl": {
@@ -96,15 +96,15 @@
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "nixpkgs": {
-        "branch": "nixos-26.05",
+        "branch": "nixos-26.11",
         "description": "Nix Packages collection & NixOS",
         "homepage": "",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "64ac961a07ffd23b52f06ae9f6e6fc84dad7906e",
-        "sha256": "0jpm7q2wz3phjfixifdy3nxb2fz9bkaywn36j88j7sls7lcrsm34",
+        "rev": "d33083e70a19ddc785e800fe616d5458c4651efb",
+        "sha256": "1iipcxmp37a0idq09qp6w93ay5f2qy4ps1cbzvn3v7rbygdi3r1g",
         "type": "tarball",
-        "url": "https://github.com/nixos/nixpkgs/archive/64ac961a07ffd23b52f06ae9f6e6fc84dad7906e.tar.gz",
+        "url": "https://github.com/nixos/nixpkgs/archive/d33083e70a19ddc785e800fe616d5458c4651efb.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz",
         "version": "e9183409c2be80e2cd9d633582fdab543bb8d084"
     },
@@ -127,22 +127,22 @@
         "homepage": "",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-        "sha256": "0ansxaygwmb5mbqp52ljnzpb82sg54jl8z5vvjfa9ba62l50yqrz",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "sha256": "0cggrqwjrvj94v1wdg914z9qcs055ikcm8wygdiv11gxyrvbh59p",
         "type": "tarball",
-        "url": "https://github.com/nixos/nixpkgs/archive/c555305170f8bdcc9d420912c04cdf3d6d61d08c.tar.gz",
+        "url": "https://github.com/nixos/nixpkgs/archive/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "nixvim": {
-        "branch": "nixos-26.05",
+        "branch": "nixos-26.11",
         "description": "Configure Neovim with Nix! [maintainers=@GaetanLepage, @traxys, @mattsturgeon, @khaneliman]",
         "homepage": "https://nix-community.github.io/nixvim",
         "owner": "nix-community",
         "repo": "nixvim",
-        "rev": "cebf1fb08fcc90050c6bc2710f704eb9292a4a22",
-        "sha256": "05c08irzgv866870xwwhqr7k64mzihbgs7rmfmdx8zrpg48pqvdm",
+        "rev": "ab37930d067069ce5ae18d656a5b4a6d0633e207",
+        "sha256": "1vs36gdhicw8jqyzpz34jvvmi7690j9gd8mjpd1hzyq092zrjv0y",
         "type": "tarball",
-        "url": "https://github.com/nix-community/nixvim/archive/cebf1fb08fcc90050c6bc2710f704eb9292a4a22.tar.gz",
+        "url": "https://github.com/nix-community/nixvim/archive/ab37930d067069ce5ae18d656a5b4a6d0633e207.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "opam2nix": {

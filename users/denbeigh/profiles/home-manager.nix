@@ -82,7 +82,7 @@ in
 
   config = {
     # Default pi extension set; machines may override or extend.
-    programs.pi-coding-agent.myPackages = with dev.third_party.pi-extensions; [
+    dev.denbeigh.pi.myPackages = with dev.third_party.pi-extensions; [
       context-mode
       pi-intercom
       pi-prompt-template-model

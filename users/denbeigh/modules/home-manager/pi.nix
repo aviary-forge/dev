@@ -23,7 +23,7 @@ let
     types
     ;
 
-  cfg = config.programs.pi-coding-agent;
+  cfg = config.dev.denbeigh.pi;
 
   packagesJson = builtins.toJSON (map (p: p.piPackageDir) cfg.myPackages);
   # The ad-hoc "npm:..." settings entries each nix package supersedes.
@@ -31,7 +31,7 @@ let
   skillsJson = builtins.toJSON cfg.skills;
 in
 {
-  options.programs.pi-coding-agent = {
+  options.dev.denbeigh.pi = {
     enable = mkEnableOption "pi coding agent";
 
     package = mkOption {

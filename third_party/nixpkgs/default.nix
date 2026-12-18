@@ -32,19 +32,10 @@ let
     # allow users to inject their config into builds (e.g. to test CA derivations)
     config = (externalArgs.nixpkgsConfig or { }) // {
       allowUnfree = true;
-      allowUnfreeRedistributable = true;
       allowBroken = true;
       # Forbids our meta.ci attribute
       # https://github.com/NixOS/nixpkgs/pull/191171#issuecomment-1260650771
       checkMeta = false;
-      # *arr stack still depends on insecure .NET 6 packages
-      # https://github.com/NixOS/nixpkgs/issues/360592
-      permittedInsecurePackages = [
-        "aspnetcore-runtime-6.0.36"
-        "aspnetcore-runtime-wrapped-6.0.36"
-        "dotnet-sdk-6.0.428"
-        "dotnet-sdk-wrapped-6.0.428"
-      ];
     };
 
     inherit localSystem crossSystem;
@@ -94,78 +85,20 @@ let
   nixpkgsUnstable = import pins.nixpkgs-unstable commonNixpkgsArgs;
   unstableOverlay = final: prev: {
     # Pull these from unstable to track newer versions than the stable channel.
-    # On the current pins they are all also the stable version, so this list is
-    # doing nothing but carrying unstable's glibc into their closures — re-check
-    # it whenever nixpkgs is bumped and drop whatever stops being a real upgrade.
-    inherit (nixpkgsUnstable)
-      llama-cpp
-      opentofu
-      radarr
-      sonarr
-      prowlarr
-      jackett
-      ;
-
-    # see: https://github.com/NixOS/nixpkgs/issues/583791
-    pi-coding-agent =
-      let
-        inherit (nixpkgsUnstable) pi-coding-agent lib;
-      in
-      pi-coding-agent.overrideAttrs (prev: {
-        postInstall =
-          prev.postInstall
-          + lib.optionalString (!lib.hasInfix "pi-schema" prev.postInstall) ''
-            cp -r packages/schema \
-              "$out/lib/node_modules/pi-monorepo/node_modules/@earendil-works/pi-schema"
-          '';
-      });
-
-    # curl-impersonate is upgraded for real (1.5.6 -> 2.1.1), and is the one
-    # that can't just be inherited: inherited outputs link unstable's glibc
-    # (2.44) and fail to dlopen from a stable (2.42) process, e.g. curl-cffi
-    # dying in pythonImportsCheck with "GLIBC_2.43 not found". 2.x vendors its
-    # own TLS/zlib deps, so toolchain and glibc are all that need to match.
-    curl-impersonate = final.callPackage (
-      pins.nixpkgs-unstable + "/pkgs/by-name/cu/curl-impersonate/package.nix"
-    ) { };
+    # On the current pins only these two are real upgrades.
+    inherit (nixpkgsUnstable) llama-cpp pi-coding-agent;
   };
 
-  # curl-cffi 0.14.0 (the stable pin's version) fails against
-  # curl-impersonate 2.x: three test_verify cases assert on the wording of the
-  # TLS failure, and 2.x reports the hostname mismatch before the CA problem;
-  # test_delete_cookies asserts cookie-jar behaviour that changed.
-  #
-  # These run on every build — python package checks live in distPhase, not
-  # behind doCheck — but only surfaced once the ABI above was fixed, since the
-  # glibc break killed pythonImportsCheck before pytest was reached.
-  #
-  # Redundant once the stable pin carries curl-cffi >= 0.16.0: upstream fixed
-  # the assertions in the curl-cffi source, not in nixpkgs.
-  curlCffiTestSkipOverlay = final: prev: {
-    # override the interpreter, not python3Packages.overrideScope —
-    # the latter recurses against python3Packages = python313.pkgs.
-    python313 = prev.python313.override {
-      # NOTE: don't guard on pysuper.curl-cffi.version here — forcing
-      # anything off pysuper inside packageOverrides reaches back into the
-      # outer scope's python3Packages and recurses the fixpoint.
-      packageOverrides = _: pysuper: {
-        curl-cffi = pysuper.curl-cffi.overrideAttrs (old: {
-          disabledTestPaths = (old.disabledTestPaths or [ ]) ++ [
-            "tests/unittest/test_async_session.py::test_verify"
-            "tests/unittest/test_curl.py::test_verify"
-            "tests/unittest/test_requests.py::test_verify"
-            "tests/unittest/test_requests.py::test_delete_cookies"
-          ];
-        });
-      };
-    };
+  preCommitNoChecksOverlay = final: prev: {
+    pre-commit = prev.pre-commit.overridePythonAttrs (old: {
+      doCheck = false;
+      env = builtins.removeAttrs (old.env or { }) [ "DOTNET_ROOT" ];
+    });
   };
 
   overridesOverlay =
     final: prev:
     let
-      mkLlama = import ../overrides/llama-cpp.nix;
-
       # Wrap an mkShell-family constructor so its results carry the CI
       # discovery marker.
       mkStampedShell =
@@ -181,39 +114,17 @@ let
       mkShell = args: mkStampedShell prev.mkShell args;
       mkShellNoCC = args: mkStampedShell prev.mkShellNoCC args;
 
-      llama-cpp-server = mkLlama {
-        inherit (final) llama-cpp fetchFromGitHub fetchNpmDeps;
+      llama-cpp-server = final.llama-cpp.override {
         cudaSupport = true;
         blasSupport = true;
         metalSupport = false;
       };
 
-      llama-cpp-client = mkLlama {
-        inherit (final) llama-cpp fetchFromGitHub fetchNpmDeps;
+      llama-cpp-client = final.llama-cpp.override {
         cudaSupport = false;
         metalSupport = prev.stdenvNoCC.targetPlatform.isDarwin;
       };
     };
-
-  # pre-commit's check suite needs dotnet-sdk, which must be bootstrapped
-  # from source on darwin (pain), and is only necessary for testing.
-  #   doCheck = false     — drops the check inputs (incl. dotnet-sdk)
-  #   preCheck = ""       — package.nix exports DOTNET_ROOT unconditionally;
-  #                         the string context would keep dotnet-sdk as a
-  #                         drv input
-  #   dontUsePytestCheck  — this pin's `identify` propagates pytestCheckHook
-  #                         from `dependencies` (upstream bug), which
-  #                         registers pytestCheckPhase in preDistPhases
-  #                         regardless of doCheck; pre-commit's
-  #                         pytestFlags = [ "--forked" ] then fails without
-  #                         pytest-forked installed
-  preCommitNoChecksOverlay = final: prev: {
-    pre-commit = prev.pre-commit.overridePythonAttrs {
-      doCheck = false;
-      preCheck = "";
-      dontUsePytestCheck = true;
-    };
-  };
 
 in
 import nixpkgsSrc (
@@ -223,7 +134,6 @@ import nixpkgsSrc (
       commitsOverlay
       unstableOverlay
       nixglOverlay
-      curlCffiTestSkipOverlay
       preCommitNoChecksOverlay
       overridesOverlay
     ]
