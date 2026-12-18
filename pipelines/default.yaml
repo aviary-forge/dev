@@ -5,7 +5,8 @@
 # 2. pipeline-gen: discover targets, diff against trunk, upload dynamic steps
 #    (one build step per system + one ci-post-build step)
 # 3. validate-owners: check every CI target has a CODEOWNERS entry
-# 4. wait: let all dynamic steps (build + post-build) complete
+# 4. hooks: run the pre-commit hook suite over the files changed on this branch
+# 5. wait: let all dynamic steps (build + post-build) complete
 ---
 steps:
   - label: ":hammer_and_wrench:"
@@ -24,6 +25,24 @@ steps:
     priority: 1
     command: |
       "$(nix-build -A pipelines.tasks.pre-build)/bin/pre-build-pipeline-step"
+
+  # Run the same hook suite as the local `check-changed` wrapper, so a hook
+  # failure gates the branch instead of only showing up on a laptop. Scoped to
+  # files changed vs the merge-base with trunk: the suite does not pass
+  # repo-wide yet (pre-existing typos in `nix/dependency-analyzer` and
+  # `rust/gcroot-manager`), and those are not this step's to fix.
+  # Only hooks that receive filenames are scoped — statix, tflint, uv lock and
+  # Cargo.nix set `pass_filenames: false` and still run repo-wide, so a failure
+  # there can be about code this branch never touched.
+  # The trunk tip is fetched here and the merge-base passed explicitly —
+  # check-changed's own fallback (local ref, then HEAD) would otherwise let a
+  # fetch failure turn this gate into a silent no-op.
+  - label: ":lint-roller:"
+    key: "hooks"
+    priority: 1
+    command: |
+      git fetch --quiet origin trunk
+      nix-shell --run "check-changed $(git merge-base HEAD FETCH_HEAD)"
 
   # Validate that every CI target has an owner (CODEOWNERS entry).
   # Reads drvmap.json from pipeline-gen's artifact rather than

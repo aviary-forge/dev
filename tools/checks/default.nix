@@ -2,6 +2,7 @@
   dev,
   pkgs,
   lib,
+  members,
   ...
 }:
 
@@ -44,6 +45,10 @@ in
       {
         nativeBuildInputs = [ nixfmt-rfc-style ];
         src = nixSource;
+        meta = {
+          ci.skip = false;
+          owners = with members; [ denbeigh ];
+        };
       }
       ''
         nix_files=$(find "$src" -name '*.nix' -type f -not -path '*/rust/Cargo.nix' | sort)
@@ -57,4 +62,9 @@ in
     // {
       __devAttrType = "formatting-check";
     };
+
+  # Hoist the check so readTree's subtarget mechanism makes it a CI target:
+  # plain attrs of an attrset node are invisible to ci.targets discovery, so
+  # without this nothing in CI runs it (see infra/terraform for the pattern).
+  meta.ci.targets = [ "nixfmt-check" ];
 }

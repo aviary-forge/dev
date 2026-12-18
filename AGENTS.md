@@ -28,11 +28,49 @@ or checks. `git status` usually has unrelated untracked dirs
   `age.secrets` in the machine config). No plaintext secrets in the repo.
 - `docs/public-nix-cache-exposure.md` — threat model for the public
   nix-cache.
+- `tools/git-hooks` — the generated pre-commit config (every hook entry pinned
+  to a store path) plus the `check`/`check-changed`/`fmt`/`setup-pre-commit`
+  wrappers; `tools/ci` is the Rust CI orchestrator; `tools/ci-helpers` holds
+  the `ci-status`/`ci-watch`/`ci-local` scripts.
 
 ## Build / check / CI
 
 - Formatting: `nix-build --no-out-link -A tools.checks.nixfmt-check`
   (nixfmt-rfc-style; tracked `.nix` files, excludes `rust/Cargo.nix`).
+- Hook suite (`tools/git-hooks`; one generated pre-commit config shared by the
+  git hook, the wrappers and CI):
+  - `nix-shell --run setup-pre-commit` — install `.git/hooks/pre-commit`
+    (idempotent, worktree-aware; the shellHook already does it).
+  - `nix-shell --run check` — full suite over the working tree, including
+    untracked files git does not ignore. Agents create files without staging
+    them, so a tracked-only view would miss exactly the new files. Relevant
+    corollary: anything not gitignored is treated as a source file — build
+    artifacts (`target/`) must stay ignored.
+  - `nix-shell --run check-changed` — the same suite over files changed vs the
+    merge-base with `origin/trunk` (fetches the trunk tip first, falls back to
+    the local ref and finally to HEAD). Pass a base ref to pin it and skip the
+    fetch.
+  - `nix-shell --run fmt` — write-mode formatters (nixfmt, rustfmt, ruff
+    format, taplo format, tofu fmt) over those same changed files, for
+    auto-fixing.
+- CI parity: the static pipeline runs the hook suite over the files changed on
+  this branch (`hooks` step, `check-changed` semantics), so a hook failure
+  gates the branch instead of only showing up on a laptop. It is scoped to
+  changed files because the suite does not pass repo-wide yet — pre-existing
+  typos in `nix/dependency-analyzer/default.nix` and
+  `rust/gcroot-manager/src/main.rs`. (`ty` also reports unresolved `pytest`
+  imports when the hooks run outside `nix-shell`; in-shell it passes.)
+  Scoping is per-hook: only hooks that receive filenames are limited to changed
+  files — `statix`, `tflint`, `uv lock --check` and `Cargo.nix` set
+  `pass_filenames: false` and still run repo-wide, so a failure there may be
+  about code this branch never touched. `tools.checks.nixfmt-check` is hoisted
+  into `dev.ci.targets` via `meta.ci.targets` and still checks every tracked
+  `.nix` file.
+- CI helpers: `ci-status [<rev>]` prints the Buildkite status contexts GitHub
+  has for HEAD (exit non-zero on failure/error; `ci-watch` polls until
+  terminal), and `ci-local [--dry-run]` runs `ci-orchestrator pipeline-gen` +
+  `build` to build the targets this branch changed, with no Buildkite env
+  needed. Both expect `gh` auth; owner/repo comes from the `origin` remote.
 - Evaluate a system:
   `nix-instantiate --eval --strict -E '(import ./. {}).systems.machines.aviary.drvPath'`
   (does not write the `.drv`; use `nix-build` to actually build).
@@ -40,9 +78,13 @@ or checks. `git status` usually has unrelated untracked dirs
   `nix-build --no-out-link -A systems.machines.aviary.activate`.
   To inspect generated config, read the built system's `etc` symlink
   (unit files, generated `nginx.conf`, tmpfiles rules, etc.).
+- Build and activate a config in one step:
+  `mono-switch --target systems.machines.aviary.activate`. Target and repo root
+  are cached in `/etc/monorepo-target`, so later runs need no arguments.
 - CI: Buildkite (`pipelines/default.yaml`); branch builds diff changed
   targets vs `trunk` via `tools/ci` drvmap. Check status with
-  `gh api repos/aviary-forge/dev/commits/<sha>/status`. Default branch is
+  `gh api repos/aviary-forge/dev/commits/<sha>/status` (or `ci-status`)
+  — `ci-local` does the same diff locally. Default branch is
   `trunk`; work on `denbeigh/<topic>` branches.
 
 ## NixOS hosts
