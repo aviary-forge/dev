@@ -11,6 +11,7 @@ let
     mkMerge
     optional
     optionalAttrs
+    optionalString
     ;
   inherit (lib.lists) map;
 
@@ -137,6 +138,9 @@ in
               addr = if svc.tailscale then cfg.tailscaleAddr else "0.0.0.0";
               enableSSL = svc.ssl;
               fqdn = "${svc.name}.${cfg.baseDomain}";
+              hstsConfig = optionalString enableSSL ''
+                add_header Strict-Transport-Security "max-age=31536000" always;
+              '';
             in
             {
               ${svc.name} = svc.extraConfig // {
@@ -146,6 +150,8 @@ in
                 enableACME = enableSSL;
                 forceSSL = enableSSL;
                 acmeRoot = mkIf enableSSL null;
+
+                extraConfig = (svc.extraConfig.extraConfig or "") + hstsConfig;
 
                 listen = [
                   {

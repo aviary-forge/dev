@@ -101,5 +101,51 @@ in
       radarr = serviceConfig;
       jackett = serviceConfig;
     };
+
+    # nixpkgs' prowlarr module doesn't ship the hardening that the other
+    # servarr modules (radarr/sonarr) set; mirror it here.
+    systemd.services.prowlarr.serviceConfig = {
+      CapabilityBoundingSet = "";
+      LockPersonality = true;
+      NoNewPrivileges = true;
+      PrivateDevices = true;
+      PrivateTmp = true;
+      PrivateUsers = true;
+      ProtectClock = true;
+      ProtectControlGroups = true;
+      ProtectHome = true;
+      ProtectHostname = true;
+      ProtectKernelLogs = true;
+      ProtectKernelModules = true;
+      ProtectKernelTunables = true;
+      ProtectProc = "invisible";
+      RemoveIPC = true;
+      RestrictAddressFamilies = [
+        "AF_INET"
+        "AF_INET6"
+        "AF_UNIX"
+      ];
+      RestrictNamespaces = true;
+      RestrictRealtime = true;
+      RestrictSUIDSGID = true;
+      SystemCallArchitectures = "native";
+      SystemCallFilter = [
+        "@system-service"
+        "~@privileged"
+        "~@debug"
+        "~@mount"
+        "@chown"
+      ];
+    };
+
+    # Sonarr creates its config dir/files with the default umask, leaving
+    # config.xml (which holds the API key) world-readable. Tighten the
+    # existing paths on activation/boot; a service UMask would also apply to
+    # imported media files that Jellyfin (not in the media group) needs to
+    # read.
+    systemd.tmpfiles.rules = [
+      "d /var/lib/sonarr/.config/NzbDrone 0700 sonarr media -"
+      "z /var/lib/sonarr/.config/NzbDrone/config.xml 0600 sonarr media -"
+    ];
   };
 }
