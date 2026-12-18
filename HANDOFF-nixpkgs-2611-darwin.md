@@ -10,13 +10,12 @@ hardware, plus the Darwin-sensitive packages. Do not push.
 - Branch: `denbeigh/nixpkgs-26.11`
 - Base: `trunk` @ `2e96733` (`tools: add agent-friendly check/fmt hooks and CI helpers`)
 - Upgrade commit: `64ef67f` — `nixpkgs: upgrade pins to 26.11`
-- Additional commits for `.agent/skills/upgrade-nixpkgs` and `AGENTS.md` may land
-  on this branch after this doc. **Check `git log --oneline trunk..HEAD`** before
-  assuming `64ef67f` is the tip.
+- The branch also contains commits for `.agent/skills/upgrade-nixpkgs` and
+  `AGENTS.md`; **check `git log --oneline trunk..HEAD`** for the current tip.
 - Worktree has unrelated untracked files (`HANDOFF-llama-cpp-tests.md`,
   `TODO.md`, `build.log`, `model-name.txt`, `users/denbeigh/chess/`,
-  `users/denbeigh/config.yaml`) and an unrelated unstaged `AGENTS.md`
-  modification. **Never `git add -A` / `git commit -a`.** Stage explicit paths.
+  `users/denbeigh/config.yaml`). **Never `git add -A` / `git commit -a`.**
+  Stage explicit paths.
 
 ## Pins updated in `third_party/nix/sources.json`
 
