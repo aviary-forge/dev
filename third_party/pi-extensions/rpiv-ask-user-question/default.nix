@@ -17,8 +17,8 @@ dev.nix.mkPiPackage {
   npmName = "@juicesharp/rpiv-ask-user-question";
   version = versions."@juicesharp/rpiv-ask-user-question";
   # sha256 of the npm tarball (`nix hash file --type sha256 --base64`)
-  srcHash = "sha256-Oz37Xyg26JfCiEpwqAr83ipTcK9M7Yoskn4O17+PuB8=";
-  npmDepsHash = "sha256-bm5wSf6cho9+HtN2ebuGJiJYXmpk5ggQujelw6uOlyY=";
+  srcHash = "sha256-QQWxSuFgCKsWmOFeDnhEGa9hBYSI6pD+9IMa1UVAI/M=";
+  npmDepsHash = "sha256-tsFR7J+eQX5ZZmZgK/HvGl/uXxYFv5nf1gANLY6HP/w=";
 
   # The npm tarball ships no package-lock.json. The vendored lockfile was
   # generated with `npm install --package-lock-only --lockfile-version 3

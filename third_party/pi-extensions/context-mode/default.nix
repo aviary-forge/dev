@@ -3,21 +3,19 @@
 # Pinned to the version currently installed ad-hoc via `pi install`; see
 # versions.json and docs/pi-packaging-plan.md.
 #
-# Note: the plan expected nixpkgs to provide context-mode, but the pinned
-# nixpkgs (nixos-26.05 @ c5c4a43) has no context-mode attribute, so we build
-# it here with the same mkPiPackage machinery as the other extensions.
+# Note: nixpkgs 26.11 now ships a `context-mode` package, but it is the
+# standalone CLI/MCP server (packaged with a bun wrapper at upstream's older
+# 1.0.143, and not a cwd-loadable pi package dir: it omits the pi entrypoint
+# and node_modules). It cannot replace this derivation, so we still build the
+# pi package here with the same mkPiPackage machinery as the other extensions.
 #
-# The npm tarball ships prebuilt bundles (build/, *.bundle.mjs) and a `pi`
-# manifest, so no build step is needed — the package dir is pi-package
-# shaped as-is. Runtime deps (better-sqlite3 with a native binding, plus
-# turndown/zod/etc.) are vendored into the package dir; better-sqlite3's
-# binding is compiled by buildNpmPackage's implicit `npm rebuild` step.
-#
-# The package's postinstall script does no build work — it is Windows shim
-# repair, Claude-Code plugin-registry healing, and better-sqlite3
-# self-healing, all of which mutate $HOME and are wrong (and impossible) in
-# a nix build. buildNpmPackage's --ignore-scripts skip is correct here;
-# the native binding is produced by `npm rebuild` instead.
+# context-mode 2.x ships no npm dependencies at all — the runtime is bundled
+# into the mjs entrypoints and there is no postinstall script — but the
+# tarball still has no package-lock.json. The vendored lockfile is therefore
+# dependency-free, and forceEmptyCache lets buildNpmPackage accept the empty
+# dependency cache instead of failing in fetchNpmDeps. The package dir is
+# pi-package shaped as-is (`pi.extensions` = ./pi/index.js), so no build step
+# is needed.
 {
   dev,
   members,
@@ -29,13 +27,14 @@ in
 dev.nix.mkPiPackage {
   pname = "context-mode";
   version = versions.context-mode;
-  # sha512 of the npm tarball, from registry.npmjs.org dist.integrity
-  srcHash = "sha256-CcQeTPd7IVZsdrjqL9vX89gjBV/uLwLCFm/Vu1ddryw=";
-  npmDepsHash = "sha256-xw3S4BORNY5GHc2U89V46YBJT4eUDzLmK9uRnhuFg8A=";
+  # sha256 of the npm tarball (`nix hash file --type sha256 --base64`)
+  srcHash = "sha256-0mTGx/4LP9vKnSwTXd72Fpst5E/87E3D6OseErVHDlE=";
+  npmDepsHash = "sha256-gsFQzu3mMUzKk7Heo8piCvk6HDzILTByMlomBUqqxLo=";
+  forceEmptyCache = true;
 
   # The npm tarball ships no package-lock.json. The vendored lockfile was
   # generated with `npm install --package-lock-only --lockfile-version 3
-  # --omit=peer`.
+  # --omit=peer`; 2.x has no dependencies so it is empty.
   postPatch = ''
     cp ${./package-lock.json} package-lock.json
   '';
