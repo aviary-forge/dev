@@ -99,6 +99,12 @@ let
   overridesOverlay =
     final: prev:
     let
+      mkLlama = import ../overrides/llama-cpp.nix;
+      llamaArgs = {
+        inherit (prev) llama-cpp;
+        inherit (nixpkgsUnstable) fetchFromGitHub fetchNpmDeps lib;
+      };
+
       # Wrap an mkShell-family constructor so its results carry the CI
       # discovery marker.
       mkStampedShell =
@@ -114,16 +120,24 @@ let
       mkShell = args: mkStampedShell prev.mkShell args;
       mkShellNoCC = args: mkStampedShell prev.mkShellNoCC args;
 
-      llama-cpp-server = final.llama-cpp.override {
-        cudaSupport = true;
-        blasSupport = true;
-        metalSupport = false;
-      };
+      llama-cpp = mkLlama llamaArgs;
 
-      llama-cpp-client = final.llama-cpp.override {
-        cudaSupport = false;
-        metalSupport = prev.stdenvNoCC.targetPlatform.isDarwin;
-      };
+      llama-cpp-server = mkLlama (
+        llamaArgs
+        // {
+          cudaSupport = true;
+          blasSupport = true;
+          metalSupport = false;
+        }
+      );
+
+      llama-cpp-client = mkLlama (
+        llamaArgs
+        // {
+          cudaSupport = false;
+          metalSupport = prev.stdenvNoCC.targetPlatform.isDarwin;
+        }
+      );
     };
 
 in

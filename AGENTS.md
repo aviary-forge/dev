@@ -127,12 +127,15 @@ repo-specific gotchas that complement it.
   `nixpkgs-unstable` pin (inheriting drags unstable's glibc into the closure);
   `preCommitNoChecksOverlay` sets `doCheck = false` and strips `DOTNET_ROOT`
   from `env` so `pre-commit` doesn't pull a source-built dotnet-sdk on darwin;
-  `llama-cpp-server` / `llama-cpp-client` call `final.llama-cpp.override`
-  directly. `third_party/overrides/llama-cpp.nix` was deleted — unstable head
-  1.1.1 matches the old `b12977` pin (same src/npmDeps hashes, `buildNumber =
-  12977`). Re-check this list every bump: compare stable vs unstable versions
-  and drop entries that are no longer upgrades — a stale unstable pin silently
-  downgrades packages (e.g. prowlarr/jackett).
+  `third_party/overrides/llama-cpp.nix` pins llama-cpp to 1.2.0 on top of the
+  unstable package (which is still 1.1.1 on the pinned `nixos-unstable`; 1.2.0
+  is in nixpkgs master) and `overridesOverlay` routes `llama-cpp`,
+  `llama-cpp-server` and `llama-cpp-client` through it. When bumping it, sync
+  version/src hash/npmDepsHash/buildNumber/buildCommit from nixpkgs master and
+  drop the override once the unstable pin catches up. Re-check this list every
+  bump: compare stable vs unstable versions and drop entries that are no
+  longer upgrades — a stale unstable pin silently downgrades packages (e.g.
+  prowlarr/jackett).
 - Home Manager pi-coding-agent: HM 26.11 ships upstream
   `programs.pi-coding-agent`, and `users/denbeigh/modules/home-manager/pi.nix`
   configures it directly — package is

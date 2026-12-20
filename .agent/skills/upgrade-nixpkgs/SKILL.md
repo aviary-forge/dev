@@ -87,9 +87,7 @@ done
 
 - Re-check every workaround/override and delete the ones upstream fixed:
   `pi-coding-agent` schema override, `curl-impersonate` override and
-  `curlCffiTestSkipOverlay` (glibc ABI + curl-cffi test skips), custom
-  `llama-cpp` override (`third_party/overrides/llama-cpp.nix`; upstream
-  unstable head 1.1.1 matched the old b12977 src/npmDeps hashes),
+  `curlCffiTestSkipOverlay` (glibc ABI + curl-cffi test skips),
   `pre-commit` overlay (26.11 moved `DOTNET_ROOT` into `env` — strip it from
   `env`; `identify` fixed pytestCheckHook propagation, so `dontUsePytestCheck`
   / `preCheck = ""` are no longer needed).
