@@ -133,16 +133,20 @@ repo-specific gotchas that complement it.
   12977`). Re-check this list every bump: compare stable vs unstable versions
   and drop entries that are no longer upgrades — a stale unstable pin silently
   downgrades packages (e.g. prowlarr/jackett).
-- Home Manager module collisions: HM 26.11 ships an upstream
-  `programs.pi-coding-agent`, which collided with our custom module. Ours now
-  lives under `dev.denbeigh.pi` (`users/denbeigh/modules/home-manager/pi.nix`),
-  referenced from `users/denbeigh/profiles/home-manager.nix`,
-  `systems/machines/{esmerelda,lucifer}.nix` and `third_party/pi-extensions/`.
-  The package is still `third_party/pi-extensions/pi-coding-agent-host` (needed
-  for the pi-server/pi-protocol peers), set as `dev.denbeigh.pi.package`. Don't
-  migrate to upstream without noting that its `mutableSettings` merge does
-  **not** prune stale `/nix/store/` package entries or drop superseded `npm:`
-  entries — our merge script does.
+- Home Manager pi-coding-agent: HM 26.11 ships upstream
+  `programs.pi-coding-agent`, and `users/denbeigh/modules/home-manager/pi.nix`
+  configures it directly — package is
+  `third_party/pi-extensions/pi-coding-agent-host` (needed for the
+  pi-server/pi-protocol async-runner peers), `mutableSettings = true` (pi
+  rewrites settings.json at runtime), plus the nix-packaged extension list and
+  skills. Upstream's identity-based package merge does **not** remove dropped
+  declarations (`nix-community/home-manager#10021`), so a changed
+  `/nix/store/<hash>` path would leave the old path behind and pi would load
+  both copies. A post-merge activation step (`piPruneStalePackages`, using
+  `dev.nix.mkPiPackage.pruneSettings` / `nix/mkPiPackage/prune-settings.nix`)
+  prunes stale store paths and superseded `npm:` entries.
+  `systems/machines/{esmerelda,lucifer}.nix` enable
+  `programs.pi-coding-agent.enable`.
 - Dead/deprecated config from the 26.11 bump: `lib.mdDoc` no longer exists in
   `lib`, so the references in `users/denbeigh/modules/nixos/transmission.nix`
   and `wireguard.nix` are dead (hidden at eval because `description` is lazy);

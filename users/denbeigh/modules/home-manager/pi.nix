@@ -1,80 +1,66 @@
-# pi-coding-agent home-manager module (plan: docs/pi-packaging-plan.md).
+# pi-coding-agent deployment, built on upstream home-manager's
+# programs.pi-coding-agent module.
 #
-# The agent binary goes on PATH, and declared extensions/skills are merged
-# into ~/.pi/agent/settings.json at activation time. The settings file is
-# mutable state that pi rewrites at runtime (lastChangelogVersion,
-# defaultProvider, ...), so we never manage it wholesale: the merge script
-# (dev.nix.mkPiPackage.mergeSettings) surgically updates only the `packages`
-# and `skills` keys, dropping the ad-hoc "npm:..." entries superseded by nix
-# packages and appending the store-path local packages.
+# Upstream installs the package and, with mutableSettings = true, merges the
+# declared `packages`/`skills` keys into the writable ~/.pi/agent/settings.json
+# at activation (pi rewrites that file at runtime: lastChangelogVersion,
+# defaultProvider, ...).
+#
+# GAP: upstream's identity-based package merge never removes entries dropped
+# from the declaration (nix-community/home-manager#10021). Local package
+# identity is the normalized absolute path, so a bumped/rehashed
+# /nix/store/<hash>-... path is a *different* identity and the old path would
+# stay in settings.json; pi dedupes by that identity and would load both old
+# and new copies (or fail once GC removes the old path). Superseded ad-hoc
+# "npm:..." entries also stay behind. The post-merge prune pass
+# (dev.nix.mkPiPackage.pruneSettings) removes exactly those leftovers.
 {
   config,
   lib,
-  pkgs,
   dev,
   ...
 }:
 
 let
-  inherit (lib)
-    mkEnableOption
-    mkIf
-    mkOption
-    types
-    ;
+  inherit (lib) mkIf;
 
-  cfg = config.dev.denbeigh.pi;
+  piPackages = with dev.third_party.pi-extensions; [
+    context-mode
+    pi-intercom
+    pi-prompt-template-model
+    pi-subagents
+    pi-spinner
+    plannotator
+    rpiv-ask-user-question
+    rpiv-todo
+  ];
 
-  packagesJson = builtins.toJSON (map (p: p.piPackageDir) cfg.myPackages);
+  cfg = config.programs.pi-coding-agent;
+
+  packagesJson = builtins.toJSON (map (p: p.piPackageDir) piPackages);
   # The ad-hoc "npm:..." settings entries each nix package supersedes.
-  removeJson = builtins.toJSON (map (p: p.npmSourceString) cfg.myPackages);
-  skillsJson = builtins.toJSON cfg.skills;
+  removeJson = builtins.toJSON (map (p: p.npmSourceString) piPackages);
 in
 {
-  options.dev.denbeigh.pi = {
-    enable = mkEnableOption "pi coding agent";
-
-    package = mkOption {
-      type = types.package;
-      default = dev.third_party.pi-extensions.pi-coding-agent-host;
-      defaultText = "dev.third_party.pi-extensions.pi-coding-agent-host";
-      description = ''
-        The pi-coding-agent package to install. Defaults to the host wrapper
-        (third_party/pi-extensions/pi-coding-agent-host) which provides the
-        peer packages pi-subagents' async runner needs for background
-        children; the plain nixpkgs build cannot run background children.
-      '';
+  config = {
+    programs.pi-coding-agent = {
+      # Host wrapper adds the async-runner peer packages (chord/pi-server/...)
+      # the plain nixpkgs build lacks; background subagent children need them.
+      package = dev.third_party.pi-extensions.pi-coding-agent-host;
+      mutableSettings = true;
+      settings = {
+        packages = map (p: p.piPackageDir) piPackages;
+        skills = [ "${config.home.homeDirectory}/dev/chess-agent-skills/.agents/skills" ];
+      };
     };
 
-    myPackages = mkOption {
-      type = types.listOf types.package;
-      default = [ ];
-      description = ''
-        pi extension packages (mkPiPackage derivations exposing a
-        piPackageDir passthru). Each piPackageDir is registered as a
-        local-path package in ~/.pi/agent/settings.json.
-      '';
-    };
-
-    skills = mkOption {
-      type = types.listOf types.str;
-      default = [ "${config.home.homeDirectory}/dev/chess-agent-skills/.agents/skills" ];
-      description = ''
-        Skill directory paths, replacing the settings.json `skills` key
-        wholesale at activation. Empty to leave skills untouched.
-      '';
-    };
-  };
-
-  config = mkIf cfg.enable {
-    home.packages = [ cfg.package ];
-
-    home.activation.piMergeSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      SETTINGS_FILE="${config.home.homeDirectory}/.pi/agent/settings.json" \
-      PACKAGES_JSON=${lib.escapeShellArg packagesJson} \
-      REMOVE_JSON=${lib.escapeShellArg removeJson} \
-      SKILLS_JSON=${lib.escapeShellArg skillsJson} \
-        ${dev.nix.mkPiPackage.mergeSettings}
-    '';
+    home.activation.piPruneStalePackages = mkIf (cfg.enable && cfg.mutableSettings) (
+      lib.hm.dag.entryAfter [ "piCodingAgentMutableSettings" ] ''
+        SETTINGS_FILE="${cfg.configDir}/settings.json" \
+        PACKAGES_JSON=${lib.escapeShellArg packagesJson} \
+        REMOVE_JSON=${lib.escapeShellArg removeJson} \
+          ${dev.nix.mkPiPackage.pruneSettings}
+      ''
+    );
   };
 }

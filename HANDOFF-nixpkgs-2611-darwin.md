@@ -53,22 +53,25 @@ hardware, plus the Darwin-sensitive packages. Do not push.
 Home Manager 26.11 ships an upstream `programs.pi-coding-agent` module, which
 collided with our custom module of the same name (duplicate option definitions).
 
-Minimal fix chosen (rather than migrating to upstream): renamed our custom
-module's options from `programs.pi-coding-agent` to `dev.denbeigh.pi`.
+Migrated to upstream `programs.pi-coding-agent` with a local post-merge
+prune pass, because upstream's `mutableSettings` merge does **not** prune stale
+`/nix/store/` package entries or remove superseded `npm:` entries
+(`nix-community/home-manager#10021`).
 
-- `users/denbeigh/modules/home-manager/pi.nix` — `options.dev.denbeigh.pi`,
-  `cfg = config.dev.denbeigh.pi`.
-- `users/denbeigh/profiles/home-manager.nix` — `dev.denbeigh.pi.myPackages = ...`.
+- `users/denbeigh/modules/home-manager/pi.nix` — configures upstream
+  `programs.pi-coding-agent` (host wrapper package, `mutableSettings = true`,
+  extension `packages` + `skills`) and adds `piPruneStalePackages` ordered after
+  upstream's `piCodingAgentMutableSettings` activation step.
+- `nix/mkPiPackage/prune-settings.nix` (via
+  `dev.nix.mkPiPackage.pruneSettings`) — removes stale `/nix/store/` paths and
+  superseded `npm:` entries from settings.json.
+- `users/denbeigh/profiles/home-manager.nix` — extension list moved into
+  `pi.nix`; no more `dev.denbeigh.pi.myPackages`.
 - `systems/machines/esmerelda.nix`, `systems/machines/lucifer.nix` —
-  `home-manager.users.denbeigh.dev.denbeigh.pi.enable = true;`.
-- Comment updates in `third_party/pi-extensions/default.nix` and
-  `third_party/pi-extensions/pi-coding-agent-host/default.nix`.
-
-Optional later migration to the upstream HM module has a caveat: upstream's
-`mutableSettings` merge does **not** prune stale `/nix/store/` package entries
-or remove superseded `npm:` entries, whereas our custom merge script
-(`dev.nix.mkPiPackage.mergeSettings`) does. Don't migrate without deciding
-that tradeoff.
+  `home-manager.users.denbeigh.programs.pi-coding-agent.enable = true;`.
+- Comment updates in `third_party/pi-extensions/default.nix`,
+  `third_party/pi-extensions/pi-coding-agent-host/default.nix`,
+  `tools/pi-extensions-update/pi_extensions_update/add.py`.
 
 ## Validation already done (on Linux)
 
@@ -204,15 +207,14 @@ Also confirm:
 
 ### 5. HM pi-coding-agent runtime on Darwin
 
-`lucifer` enables it (`home-manager.users.denbeigh.dev.denbeigh.pi.enable = true`).
+`lucifer` enables it
+(`home-manager.users.denbeigh.programs.pi-coding-agent.enable = true`).
 After activation:
 
-- Confirm the settings merge works with the renamed `dev.denbeigh.pi` module:
+- Confirm the settings merge + prune pass work:
   `~/.pi/agent/settings.json` gets the `packages` and `skills` keys updated,
-  ad-hoc `npm:` entries superseded by nix packages are dropped, store-path
-  local packages appended.
-- Confirm there is **no** option collision with upstream HM
-  `programs.pi-coding-agent` (the whole reason for the rename).
+  stale `/nix/store/` paths are pruned, ad-hoc `npm:` entries superseded by
+  nix packages are dropped, store-path local packages are present.
 - Confirm the agent binary is the wrapped host (`pi-coding-agent-host`) on PATH.
 
 ## Known gotchas (not 26.11 regressions)

@@ -45,9 +45,9 @@ let
         url = tarballUrl npmName version;
         hash = srcHash;
       },
-      # npm name as pi references it in settings.json; used by the
-      # settings-merge helper to drop the ad-hoc "npm:..." entry when the nix
-      # package is declared instead
+      # npm name as pi references it in settings.json; used by the prune
+      # helper to drop the ad-hoc "npm:..." entry when the nix package is
+      # declared instead
       npmSourceString ? "npm:${npmName}",
       npmInstallFlags ? [
         # peers are injected by pi at load time (see header); do not install
@@ -111,9 +111,9 @@ let
     pkg;
 in
 # Callable attrset via __functor: //mkPiPackage stays callable while
-# exposing the settings merge helper as //mkPiPackage.mergeSettings.
+# exposing the settings prune helper as //mkPiPackage.pruneSettings.
 # readTree merges child attrs into this node, which requires an attrset.
 {
   __functor = _: mkPiPackage;
-  mergeSettings = import ./merge-settings.nix { inherit pkgs; };
+  pruneSettings = import ./prune-settings.nix { inherit pkgs; };
 }

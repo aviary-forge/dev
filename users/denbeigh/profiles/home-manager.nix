@@ -81,18 +81,6 @@ in
   };
 
   config = {
-    # Default pi extension set; machines may override or extend.
-    dev.denbeigh.pi.myPackages = with dev.third_party.pi-extensions; [
-      context-mode
-      pi-intercom
-      pi-prompt-template-model
-      pi-subagents
-      pi-spinner
-      plannotator
-      rpiv-ask-user-question
-      rpiv-todo
-    ];
-
     home = {
       inherit username;
       homeDirectory = lib.mkDefault (if isDarwin then "/Users/${username}" else "/home/${username}");

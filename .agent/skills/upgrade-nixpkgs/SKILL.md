@@ -84,6 +84,7 @@ done
 
   Bump `nixpkgs-unstable` too, then drop overlay entries that are no longer
   real upgrades (inheriting them drags unstable's glibc into their closures).
+
 - Re-check every workaround/override and delete the ones upstream fixed:
   `pi-coding-agent` schema override, `curl-impersonate` override and
   `curlCffiTestSkipOverlay` (glibc ABI + curl-cffi test skips), custom
@@ -102,13 +103,15 @@ Diff upstream HM modules against our custom modules
 (`users/denbeigh/modules/home-manager/`) for duplicate option paths. HM 26.11
 added `programs.pi-coding-agent`, colliding with our custom module.
 
-- Minimal fix: rename our custom namespace (e.g. `programs.pi-coding-agent`
-  -> `dev.denbeigh.pi`) and update all references (profiles, machines).
-- Migrating to upstream is optional; note upstream's `mutableSettings` merge
-  does **not** prune stale `/nix/store/` entries or remove superseded `npm:`
-  entries, whereas our custom merge script
-  (`nix/mkPiPackage/merge-settings.nix`) does. Decide that tradeoff before
-  migrating.
+- Current state: pi migrated to upstream `programs.pi-coding-agent` (configured
+  in `users/denbeigh/modules/home-manager/pi.nix`, enabled from
+  `systems/machines/{esmerelda,lucifer}.nix`) with a local post-merge prune
+  pass because upstream's `mutableSettings` merge does **not** prune stale
+  `/nix/store/` entries or remove superseded `npm:` entries
+  (`nix-community/home-manager#10021`). The prune script lives in
+  `nix/mkPiPackage/prune-settings.nix`, wired via
+  `dev.nix.mkPiPackage.pruneSettings` and ordered after upstream's
+  `piCodingAgentMutableSettings` activation step.
 
 ## 6. Evaluation matrix
 
@@ -133,6 +136,7 @@ nix eval --impure --json -f tools/ci/drvmap.nix drvmap
 ```
 
 Known pre-existing failures (not regressions):
+
 - `systems.home-manager/coder` is a raw HM config, not a system target: no
   `drvPath`; `.activationPackage.drvPath` fails on `package.terminfo` when
   `shouldGlWrap` is true (`glWrap` returns a shell script with no passthru).

@@ -138,5 +138,5 @@ def run(args: argparse.Namespace) -> int:
     print()
     print("next manual step: fill in the TODO(human) comment block in default.nix")
     print("(runtime deps, lifecycle scripts, quirks — the tool cannot infer them).")
-    print("To deploy, add the package to myPackages in your pi home-manager config.")
+    print("To deploy, add the package to piPackages in users/denbeigh/modules/home-manager/pi.nix.")
     return 0
