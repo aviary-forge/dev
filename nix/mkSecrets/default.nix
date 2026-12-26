@@ -1,8 +1,11 @@
 # Expose secrets as part of the tree, making it possible to validate
 # their paths at eval time.
 #
-# Note that encrypted secrets end up in the Nix store, but this is
-# fine since they're publicly available anyways.
+# Only the files declared in secrets.nix are copied into the store — they
+# are expected to be encrypted (age) ciphertexts. Never copy the raw working
+# directory: gitignored plaintext (decrypted files, age keys, editor backups)
+# would end up world-readable in /nix/store and in any binary cache that
+# receives the closure.
 { dev, pkgs, ... }:
 
 let
@@ -36,4 +39,29 @@ let
     # be a sad time in future.
     "${path_}/${name}";
 in
-path: secrets: dev.nix.readTree.drvTargets (builtins.mapAttrs (buildSecret path) secrets)
+path: secrets:
+let
+  names = builtins.attrNames secrets;
+  entries = builtins.readDir path;
+  nonRegular = builtins.filter (name: (entries.${name} or null) != "regular") names;
+
+  # Copy only the declared top-level regular files to the store. Separate from
+  # the git-tracked source filter in default.nix because this receives the
+  # raw working-tree path and must not depend on .gitignore.
+  filtered = builtins.path {
+    inherit path;
+    name = "secrets";
+    filter =
+      p: type:
+      type == "regular"
+      && builtins.dirOf (toString p) == toString path
+      && builtins.elem (baseNameOf (toString p)) names;
+  };
+in
+if nonRegular != [ ] then
+  throw (
+    "secrets: declared secrets must be top-level regular files: "
+    + builtins.concatStringsSep ", " nonRegular
+  )
+else
+  dev.nix.readTree.drvTargets (builtins.mapAttrs (buildSecret filtered) secrets)

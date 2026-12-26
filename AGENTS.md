@@ -25,7 +25,10 @@ or checks. `git status` usually has unrelated untracked dirs
   assuming a machine's defaults (some carry machine-specific config).
 - `secrets/*.age` + `secrets/secrets.nix` — agenix; decrypted to
   `/run/agenix` at runtime with per-secret ownership/mode (see
-  `age.secrets` in the machine config). No plaintext secrets in the repo.
+  `age.secrets` in the machine config). No plaintext secrets or age
+  identities in `secrets/`: `mkSecrets` copies only the declared files via
+  a filtered `builtins.path` to the store, and fails on missing/non-regular
+  declared files.
 - `docs/public-nix-cache-exposure.md` — threat model for the public
   nix-cache.
 - `tools/git-hooks` — the generated pre-commit config (every hook entry pinned
