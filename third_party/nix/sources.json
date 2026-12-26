@@ -65,10 +65,10 @@
         "homepage": null,
         "owner": "denbeigh2000",
         "repo": "fonts",
-        "rev": "65e8557da650255efe0b7a3b8c1186186dfa79db",
-        "sha256": "08pwi2llzcjy4kjbvafz18z6crkbq6ra36g45wddl6kxzkl8ii04",
+        "rev": "7345d4b36df46ff5aa6baed76847270b226999a3",
+        "sha256": "1cvxkkkzqqk8z7in16j0ly84idakkahrcic4dkbwqzgqnflz5m38",
         "type": "tarball",
-        "url": "https://github.com/denbeigh2000/fonts/archive/65e8557da650255efe0b7a3b8c1186186dfa79db.tar.gz",
+        "url": "https://github.com/denbeigh2000/fonts/archive/7345d4b36df46ff5aa6baed76847270b226999a3.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     },
     "home-manager": {
