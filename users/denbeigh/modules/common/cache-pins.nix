@@ -8,7 +8,6 @@
 {
   url = "https://nix-cache.denbeigh.cloud";
   publicKeys = [
-    "nix-cache.denbeigh.cloud-2:5tokBL59G3JRFDWikFIR+GuH45y9dkg6Ydts6vzh3QY=" # TODO: remove
     "nix-cache.denbeigh.cloud-3:sXQRBRCwDxU+3cleGiYvhJgAnwTsJf8RlR8UgSr6Xl8="
   ];
 }
