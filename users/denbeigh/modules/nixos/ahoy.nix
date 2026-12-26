@@ -48,7 +48,7 @@ in
             "= /web/".proxyPass = "http://localhost:8096/web/index.html";
             "= /".return = "302 http://$host/web/";
 
-            " = socket".proxyWebsockets = true;
+            "/socket".proxyWebsockets = true;
 
             "/" = {
               proxyPass = "http://localhost:8096";

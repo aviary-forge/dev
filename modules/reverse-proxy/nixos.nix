@@ -145,7 +145,12 @@ in
             {
               ${svc.name} = svc.extraConfig // {
                 serverName = fqdn;
-                locations."/".proxyPass = svc.backend;
+                # Keep the default `/` backend but don't clobber per-service
+                # locations; services may override `/` or add more.
+                locations = {
+                  "/".proxyPass = svc.backend;
+                }
+                // (svc.extraConfig.locations or { });
 
                 enableACME = enableSSL;
                 forceSSL = enableSSL;

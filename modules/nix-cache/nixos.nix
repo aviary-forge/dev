@@ -35,10 +35,23 @@ in
         # limit requests. Numbers are deliberately generous (nix opens ~8-16
         # parallel connections; narinfo traffic is tiny-but-bursty) — tune
         # against real build behaviour after rollout.
-        extraConfig.extraConfig = ''
-          limit_conn nixcache_conn 16;
-          limit_req zone=nixcache_req burst=40 nodelay;
-        '';
+        extraConfig = {
+          extraConfig = ''
+            limit_conn nixcache_conn 16;
+            limit_req zone=nixcache_req burst=40 nodelay;
+          '';
+
+          # Prometheus metrics are only for local scraping/ops; don't expose
+          # request metadata publicly.
+          locations."= /metrics" = {
+            proxyPass = "http://localhost:5000";
+            extraConfig = ''
+              allow 127.0.0.1;
+              allow ::1;
+              deny all;
+            '';
+          };
+        };
       };
 
       # limit zones must be declared once in the http context; this is the
